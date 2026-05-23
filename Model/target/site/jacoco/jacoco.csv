@@ -1,0 +1,12 @@
+GROUP,PACKAGE,CLASS,INSTRUCTION_MISSED,INSTRUCTION_COVERED,BRANCH_MISSED,BRANCH_COVERED,LINE_MISSED,LINE_COVERED,COMPLEXITY_MISSED,COMPLEXITY_COVERED,METHOD_MISSED,METHOD_COVERED
+ModelProject,com.mycompany.sudokutask2,SudokuModel,5,9,0,0,2,3,0,3,0,3
+ModelProject,com.mycompany.sudokutask2,Authors_en,19,0,0,0,2,0,2,0,2,0
+ModelProject,com.mycompany.sudokutask2,SudokuRow,0,52,0,6,0,13,0,6,0,3
+ModelProject,com.mycompany.sudokutask2,SudokuBox,0,58,0,8,0,13,0,7,0,3
+ModelProject,com.mycompany.sudokutask2,SudokuColumn,6,46,1,5,2,11,1,5,0,3
+ModelProject,com.mycompany.sudokutask2,BacktrackingSudokuSolver,5,96,0,12,2,22,0,10,0,4
+ModelProject,com.mycompany.sudokutask2,SudokuException,9,0,0,0,4,0,2,0,2,0
+ModelProject,com.mycompany.sudokutask2,SudokuField,16,95,0,10,6,27,2,13,2,8
+ModelProject,com.mycompany.sudokutask2,SudokuBoard,5,398,3,49,2,86,3,38,0,15
+ModelProject,com.mycompany.sudokutask2,SudokuBoardDecorator,15,0,0,0,6,0,3,0,3,0
+ModelProject,com.mycompany.sudokutask2,Authors_pl,19,0,0,0,2,0,2,0,2,0

@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<AnchorPane prefHeight="500.0" prefWidth="457.0" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.gui.SudokuBoardController">
+
+        <children>
+            <Label fx:id="difficultyLabel" layoutX="100.0" layoutY="10.0" prefWidth="200.0" style="-fx-font-size: 16px; -fx-alignment: center;" text="Difficulty not set" />
+            <ScrollPane layoutY="35.0" prefHeight="420.0" prefWidth="390.0">
+                <content>
+                    <VBox fx:id="vbox" />
+                </content>
+            </ScrollPane>
+            <Button fx:id="save" alignment="TOP_RIGHT" layoutX="401.0" layoutY="35.0" mnemonicParsing="false" text="Save" />
+            <Button fx:id="load" alignment="TOP_RIGHT" layoutX="401.0" layoutY="70.0" mnemonicParsing="false" text="Load" />
+            <Button fx:id="check" alignment="TOP_RIGHT" layoutX="401.0" layoutY="105.0" mnemonicParsing="false" text="Check" />
+
+        </children>
+</AnchorPane>

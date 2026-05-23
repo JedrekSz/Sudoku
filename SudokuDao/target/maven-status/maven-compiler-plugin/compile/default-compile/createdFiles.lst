@@ -1,0 +1,4 @@
+com\mycompany\sudokudao\SudokuBoardDaoFactory.class
+com\mycompany\sudokudao\Dao.class
+com\mycompany\sudokudao\DaoException.class
+com\mycompany\sudokudao\JdbcSudokuBoardDao.class

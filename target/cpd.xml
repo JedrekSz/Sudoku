@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<pmd-cpd>
+   <duplication lines="25" tokens="169">
+      <file begintoken="822"
+            column="9"
+            endcolumn="47"
+            endline="108"
+            endtoken="990"
+            line="84"
+            path="C:\Users\szwac\IdeaProjects\task_3\SudokuTask2\GUI\src\main\java\com\example\gui\SudokuBoardController.java"/>
+      <file begintoken="1205"
+            column="9"
+            endcolumn="47"
+            endline="173"
+            endtoken="1373"
+            line="151"
+            path="C:\Users\szwac\IdeaProjects\task_3\SudokuTask2\GUI\src\main\java\com\example\gui\SudokuBoardController.java"/>
+      <codefragment><![CDATA[        vbox.getChildren().clear();
+
+        for (int row = 0; row < 9; row++) {
+            HBox hbox = new HBox();
+            if (row % 3 == 0 && row != 0) {
+                hbox.setPadding(new Insets(10, 0, 0, 0));
+            }
+
+            for (int col = 0; col < 9; col++) {
+                TextField tf = new TextField();
+
+                tf.setAlignment(Pos.CENTER);
+                tf.setPrefWidth(40);
+                tf.setPrefHeight(40);
+                tf.setTextFormatter(new TextFormatter<>(this));
+
+                if (col % 3 == 0 && col != 0) {
+                    HBox.setMargin(tf, new Insets(0, 0, 0, 10));
+                }
+
+
+                int value = sudokuBoardNew.getArgument(row,col);
+
+                if (value != 0) {
+                    tf.setText(String.valueOf(sudokuBoardNew.getArgument(row,col)));
+]]></codefragment>
+   </duplication>
+</pmd-cpd>

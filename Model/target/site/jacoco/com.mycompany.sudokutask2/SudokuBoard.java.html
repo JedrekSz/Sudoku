@@ -1,0 +1,200 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang=""><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>SudokuBoard.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">ModelProject</a> &gt; <a href="index.source.html" class="el_package">com.mycompany.sudokutask2</a> &gt; <span class="el_source">SudokuBoard.java</span></div><h1>SudokuBoard.java</h1><pre class="source lang-java linenums">package com.mycompany.sudokutask2;
+
+import com.google.common.base.MoreObjects;
+import com.google.common.base.Objects;
+
+import java.io.Serializable;
+import java.util.*;
+import java.util.stream.Collectors;
+import java.util.stream.IntStream;
+
+
+<span class="fc" id="L12">public class SudokuBoard implements Serializable, Cloneable {</span>
+
+    //SudokuField[][] plane;
+    //List&lt;SudokuField&gt; planeList = new ArrayList&lt;&gt;();
+
+    //Ważne roziwązanie wzięte z internetu, tworzy listę 81 SudekuField zamiast na NULL daje na 0
+    // poprzednie roziwązanie nie działało w przypadku testów
+
+    // ------------------------------------------------
+<span class="fc" id="L21">    List&lt;SudokuField&gt; planeList = IntStream.range(0, 81)</span>
+<span class="fc" id="L22">            .mapToObj(i -&gt; {</span>
+<span class="fc" id="L23">                SudokuField field = new SudokuField();</span>
+<span class="fc" id="L24">                field.setFieldValue(0);</span>
+<span class="fc" id="L25">                return field;</span>
+            })
+<span class="fc" id="L27">            .collect(Collectors.toList());</span>
+    // ------------------------------------------------
+
+
+    public List&lt;SudokuField&gt; getUsers() {
+<span class="fc" id="L32">        return Collections.unmodifiableList(planeList);</span>
+    }
+
+    public int getArgument(int x, int y) {
+<span class="fc" id="L36">        int index = x * 9 + y;</span>
+<span class="fc" id="L37">        return planeList.get(index).getFieldValue();</span>
+    }
+
+    public void setList(int x, int y,SudokuField sudokuField) {
+<span class="fc" id="L41">        int index = x * 9 + y;</span>
+<span class="fc" id="L42">        planeList.set(index,sudokuField);</span>
+<span class="fc" id="L43">    }</span>
+
+    public boolean canPlace(int row, int col, int num) {
+<span class="fc bfc" id="L46" title="All 2 branches covered.">        for (int x = 0; x &lt; 9; x++) {</span>
+<span class="fc bfc" id="L47" title="All 4 branches covered.">            if (getArgument(row, x) == num || getArgument(x, col) == num) {</span>
+<span class="fc" id="L48">                return false;</span>
+            }
+        }
+
+<span class="fc" id="L52">        int srow = row - (row % 3);</span>
+<span class="fc" id="L53">        int scol = col - (col % 3);</span>
+
+<span class="fc bfc" id="L55" title="All 2 branches covered.">        for (int i = 0; i &lt; 3; i++) {</span>
+<span class="fc bfc" id="L56" title="All 2 branches covered.">            for (int j = 0; j &lt; 3; j++) {</span>
+<span class="fc bfc" id="L57" title="All 2 branches covered.">                if (getArgument(srow + i, scol + j) == num) {</span>
+<span class="fc" id="L58">                    return false;</span>
+                }
+            }
+        }
+
+<span class="fc" id="L63">        return true;</span>
+    }
+
+
+    private List&lt;Integer&gt; generateShuffledNumbers() {
+<span class="fc" id="L68">        List&lt;Integer&gt; numbers = new ArrayList&lt;&gt;();</span>
+<span class="fc bfc" id="L69" title="All 2 branches covered.">        for (int i = 1; i &lt;= 9; i++) {</span>
+<span class="fc" id="L70">            numbers.add(i);</span>
+        }
+<span class="fc" id="L72">        Collections.shuffle(numbers);</span>
+<span class="fc" id="L73">        return numbers;</span>
+    }
+
+    public void fillBoard() {
+<span class="fc" id="L77">        List&lt;Integer&gt; numbers = generateShuffledNumbers();</span>
+
+
+<span class="fc bfc" id="L80" title="All 2 branches covered.">        for (int i = 0; i &lt; 9; i++) {</span>
+<span class="fc" id="L81">            int randrow = numbers.get(8 - i) - 1;</span>
+<span class="fc" id="L82">            int randcol = numbers.get(i) - 1;</span>
+<span class="fc" id="L83">            int newnum = i + 1;</span>
+
+<span class="pc bpc" id="L85" title="2 of 4 branches missed.">            if (getArgument(randrow,randcol) == 0 &amp;&amp; canPlace(randrow, randcol, newnum)) {</span>
+<span class="fc" id="L86">                SudokuField num = new SudokuField();</span>
+<span class="fc" id="L87">                num.setFieldValue(newnum);</span>
+<span class="fc" id="L88">                setList(randrow,randcol,num);</span>
+            }
+        }
+<span class="fc" id="L91">    }</span>
+
+
+
+    Boolean checkPlane() {
+
+<span class="fc" id="L97">        SudokuRow row = new SudokuRow();</span>
+<span class="fc" id="L98">        SudokuColumn col = new SudokuColumn();</span>
+<span class="fc" id="L99">        SudokuBox box = new SudokuBox();</span>
+
+<span class="fc bfc" id="L101" title="All 2 branches covered.">        for (int i = 0; i &lt; 9; i++) {</span>
+<span class="fc bfc" id="L102" title="All 2 branches covered.">            for (int num = 1; num &lt;= 9; num++) {</span>
+<span class="pc bpc" id="L103" title="1 of 4 branches missed.">                if (!row.verify(this,i,num) || !col.verify(this, i, num)) {</span>
+<span class="fc" id="L104">                    return false;</span>
+                }
+            }
+        }
+
+<span class="fc bfc" id="L109" title="All 2 branches covered.">        for (int i = 0; i &lt; 9; i += 3) {</span>
+<span class="fc bfc" id="L110" title="All 2 branches covered.">            for (int j = 0; j &lt; 9; j += 3) {</span>
+<span class="fc bfc" id="L111" title="All 2 branches covered.">                for (int num = 1; num &lt;= 9; num++) {</span>
+<span class="fc bfc" id="L112" title="All 2 branches covered.">                    if (!box.verify(this, i, j, num)) {</span>
+<span class="fc" id="L113">                        return false;</span>
+                    }
+                }
+            }
+        }
+
+<span class="fc" id="L119">        return true;</span>
+
+    }
+
+
+
+    int howMany(String level) {
+<span class="fc" id="L126">        int number = 0;</span>
+
+<span class="fc bfc" id="L128" title="All 2 branches covered.">        if (java.util.Objects.equals(level, &quot;EASY&quot;)) {</span>
+<span class="fc" id="L129">            number = 7;</span>
+        }
+<span class="fc bfc" id="L131" title="All 2 branches covered.">        if (java.util.Objects.equals(level, &quot;MEDIUM&quot;)) {</span>
+<span class="fc" id="L132">            number = 4;</span>
+        }
+<span class="fc bfc" id="L134" title="All 2 branches covered.">        if (java.util.Objects.equals(level, &quot;HARD&quot;)) {</span>
+<span class="fc" id="L135">            number = 2;</span>
+        }
+<span class="fc" id="L137">        return number;</span>
+    }
+
+
+
+    public void setdifficulty(String level) {
+<span class="fc" id="L143">        int toRemove = 81 - (howMany(level) * 9);</span>
+<span class="fc" id="L144">        Random random = new Random();</span>
+<span class="fc" id="L145">        int removed = 0;</span>
+
+<span class="fc bfc" id="L147" title="All 2 branches covered.">        while (removed &lt; toRemove) {</span>
+<span class="fc" id="L148">            int randRow = random.nextInt(9);</span>
+<span class="fc" id="L149">            int randCol = random.nextInt(9);</span>
+
+<span class="fc bfc" id="L151" title="All 2 branches covered.">            if (getArgument(randRow, randCol) != 0) {</span>
+<span class="fc" id="L152">                SudokuField empty = new SudokuField();</span>
+<span class="fc" id="L153">                setList(randRow, randCol, empty);</span>
+<span class="fc" id="L154">                removed++;</span>
+            }
+<span class="fc" id="L156">        }</span>
+<span class="fc" id="L157">    }</span>
+
+
+    @Override
+    public String toString() {
+<span class="fc" id="L162">        return MoreObjects.toStringHelper(this)</span>
+<span class="fc" id="L163">                .add(&quot;SudokuBoard: &quot;, Arrays.deepToString(planeList.toArray())).toString();</span>
+    }
+
+    @Override
+    public boolean equals(Object o) {
+<span class="fc bfc" id="L168" title="All 2 branches covered.">        if (this == o) {</span>
+<span class="fc" id="L169">            return true;</span>
+        }
+<span class="fc bfc" id="L171" title="All 2 branches covered.">        if (!(o instanceof SudokuBoard)) {</span>
+<span class="fc" id="L172">            return false;</span>
+        }
+<span class="fc" id="L174">        SudokuBoard that = (SudokuBoard) o;</span>
+<span class="fc" id="L175">        return Objects.equal(planeList, that.planeList);</span>
+
+    }
+
+    @Override
+    public int hashCode() {
+<span class="fc" id="L181">        return Objects.hashCode(planeList);</span>
+    }
+
+    @Override
+    public SudokuBoard clone() {
+        try {
+<span class="fc" id="L187">            SudokuBoard clone = (SudokuBoard) super.clone();</span>
+            //copy mutable state here, so the clone can't change the internals of the original
+            //clone.planeList = this.planeList.clone();
+<span class="fc" id="L190">            clone.planeList = new ArrayList&lt;&gt;();</span>
+<span class="fc bfc" id="L191" title="All 2 branches covered.">                for (SudokuField num : planeList) {</span>
+<span class="fc" id="L192">                    clone.planeList.add(num.clone());</span>
+<span class="fc" id="L193">                }</span>
+<span class="fc" id="L194">            return clone;</span>
+<span class="nc" id="L195">        } catch (CloneNotSupportedException e) {</span>
+<span class="nc" id="L196">            throw new AssertionError();</span>
+        }
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.12.202403310830</span></div></body></html>

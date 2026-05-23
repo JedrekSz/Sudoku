@@ -1,0 +1,12 @@
+com\mycompany\sudokutask2\Authors_en.class
+com\mycompany\sudokutask2\Authors_pl.class
+com\mycompany\sudokutask2\BacktrackingSudokuSolver.class
+com\mycompany\sudokutask2\SudokuField.class
+com\mycompany\sudokutask2\SudokuColumn.class
+com\mycompany\sudokutask2\SudokuException.class
+com\mycompany\sudokutask2\SudokuBox.class
+com\mycompany\sudokutask2\SudokuBoard.class
+com\mycompany\sudokutask2\SudokuRow.class
+com\mycompany\sudokutask2\SudokuBoardDecorator.class
+com\mycompany\sudokutask2\SudokuSolver.class
+com\mycompany\sudokutask2\SudokuModel.class

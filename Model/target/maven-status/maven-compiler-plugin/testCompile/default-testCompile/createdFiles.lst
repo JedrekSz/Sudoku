@@ -1,0 +1,4 @@
+com\mycompany\sudokutask2\SudokuFieldTest.class
+com\mycompany\sudokutask2\SudokuBoardTest.class
+com\mycompany\sudokutask2\BacktrackingSudokuSolverTest.class
+com\mycompany\sudokutask2\SudokuBoardListenerTest.class
